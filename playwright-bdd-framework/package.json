@@ -1,0 +1,39 @@
+{
+  "name": "playwright-bdd-framework",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Enterprise-grade Playwright + Cucumber (BDD) TypeScript test framework with layered architecture (pages/workflows/facades).",
+  "type": "module",
+  "scripts": {
+    "pw:install": "playwright install --with-deps",
+    "test": "cucumber-js --config cucumber.js",
+    "test:qa": "cross-env TEST_ENV=qa cucumber-js --config cucumber.js",
+    "test:uat": "cross-env TEST_ENV=uat cucumber-js --config cucumber.js",
+    "test:stage": "cross-env TEST_ENV=stage cucumber-js --config cucumber.js",
+    "test:ci": "cross-env NODE_ENV=ci cucumber-js --config cucumber.js",
+    "test:parallel": "cross-env CUCUMBER_PARALLEL=2 cucumber-js --config cucumber.js",
+    "report": "node ./scripts/generate-report.mjs",
+    "lint": "eslint .",
+    "format": "prettier -w .",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@cucumber/cucumber": "^11.3.0",
+    "dotenv": "^16.6.1",
+    "playwright": "^1.55.0",
+    "zod": "^4.0.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.28.0",
+    "@types/node": "^24.0.1",
+    "cross-env": "^7.0.3",
+    "eslint": "^9.28.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^16.2.0",
+    "multiple-cucumber-html-reporter": "^3.9.0",
+    "prettier": "^3.6.2",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.9.0"
+  }
+}

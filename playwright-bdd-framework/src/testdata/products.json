@@ -1,0 +1,8 @@
+{
+  "sampleProduct": {
+    "id": "prod-001",
+    "name": "Sample Product",
+    "price": 19.99,
+    "category": "demo"
+  }
+}
